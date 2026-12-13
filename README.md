@@ -100,8 +100,8 @@ A modern, responsive AI chatbot web application inspired by ChatGPT, built with 
 1. Clone the repository and install dependencies:
 
    ```bash
-   git clone <your-repository-url>
-   cd <project-directory>
+   git clone https://github.com/NimalKG/ai-chatbot-web-app.git
+   cd ai-chatbot-web-app
    npm install
    ```
 
