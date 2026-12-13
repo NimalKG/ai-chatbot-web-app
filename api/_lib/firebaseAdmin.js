@@ -46,6 +46,7 @@ export function getFirebaseAdminAuth() {
     const serviceAccount = parseServiceAccount();
     initializeApp({
       credential: cert(serviceAccount),
+      projectId: serviceAccount.project_id,
     });
   }
   return getAuth(getApp());

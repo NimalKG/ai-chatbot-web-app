@@ -18,6 +18,8 @@ build/
 *.pem
 *service-account*.json
 *firebase-adminsdk*.json
+serviceAccountKey.json
+firebase-service-account*.json
 
 # Logs
 logs/
