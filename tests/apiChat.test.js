@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createChatHandler } from '../api/chat.js';
+import { parseServiceAccountString } from '../api/_lib/firebaseAdmin.js';
 import { MAX_HISTORY_MESSAGES, extractBearerToken, validateChatPayload } from '../api/_lib/validation.js';
 
 function createMockRes() {
@@ -167,5 +168,32 @@ describe('Backend API Validation & Security (/api/chat)', () => {
     );
     expect(res.statusCode).toBe(429);
     expect(res.body.error).toMatch(/rate limit/i);
+  });
+
+  it('parses FIREBASE_SERVICE_ACCOUNT from raw, quoted, prefixed, and base64 formats', () => {
+    const sample = JSON.stringify({
+      project_id: 'demo-proj',
+      client_email: 'bot@demo-proj.iam.gserviceaccount.com',
+      private_key: '-----BEGIN PRIVATE KEY-----\\nABC\\n-----END PRIVATE KEY-----\\n',
+    });
+
+    expect(parseServiceAccountString(sample)?.project_id).toBe('demo-proj');
+    expect(parseServiceAccountString(`'${sample}'`)?.project_id).toBe('demo-proj');
+    expect(parseServiceAccountString(`FIREBASE_SERVICE_ACCOUNT=${sample}`)?.project_id).toBe(
+      'demo-proj'
+    );
+    expect(
+      parseServiceAccountString(Buffer.from(sample, 'utf8').toString('base64'))?.project_id
+    ).toBe('demo-proj');
+
+    const multilineRaw = `{
+  "project_id": "demo-proj",
+  "client_email": "bot@demo-proj.iam.gserviceaccount.com",
+  "private_key": "-----BEGIN PRIVATE KEY-----
+ABC
+-----END PRIVATE KEY-----
+"
+}`;
+    expect(parseServiceAccountString(multilineRaw)?.project_id).toBe('demo-proj');
   });
 });

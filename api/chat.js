@@ -103,7 +103,9 @@ export function createChatHandler(deps = {}) {
       if (err?.code === 'SERVER_CONFIG_ERROR') {
         console.error('[api/chat] Auth configuration error:', err.message);
         return sendJson(res, 500, {
-          error: 'Server authentication is not configured properly.',
+          error: err.publicHint
+            ? `Server authentication is not configured properly (${err.publicHint})`
+            : 'Server authentication is not configured properly.',
         });
       }
       return sendJson(res, 401, {
