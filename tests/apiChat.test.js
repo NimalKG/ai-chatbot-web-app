@@ -109,7 +109,7 @@ describe('Backend API Validation & Security (/api/chat)', () => {
 
   it('forwards conversation context to Groq and returns AI reply on valid request', async () => {
     const mockCreateCompletion = vi.fn().mockResolvedValue({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       choices: [{ message: { content: 'Closures let inner functions remember outer scope.' } }],
       usage: { total_tokens: 42 },
     });

@@ -148,10 +148,10 @@ A modern, responsive AI chatbot web application inspired by ChatGPT, built with 
 
    ```env
    GROQ_API_KEY=gsk_your_actual_groq_api_key
-   GROQ_MODEL=llama-3.3-70b-versatile
+   GROQ_MODEL=openai/gpt-oss-120b
    ```
 
-   You can change `GROQ_MODEL` to any currently supported Groq chat model (such as `llama-3.3-70b-versatile` or `llama-3.1-8b-instant`) without modifying application code.
+   You can change `GROQ_MODEL` to any currently supported Groq chat model (such as `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, or `qwen/qwen3.8-27b`) without modifying application code.
 
 ---
 
@@ -164,7 +164,7 @@ A modern, responsive AI chatbot web application inspired by ChatGPT, built with 
 | `VITE_FIREBASE_PROJECT_ID` | Frontend (Vite) | Firebase project ID |
 | `VITE_FIREBASE_APP_ID` | Frontend (Vite) | Firebase Web App ID |
 | `GROQ_API_KEY` | Backend Only | Secret Groq API key |
-| `GROQ_MODEL` | Backend Only | Groq chat completion model identifier |
+| `GROQ_MODEL` | Backend Only | Groq chat completion model identifier (e.g., `openai/gpt-oss-120b`) |
 | `FIREBASE_SERVICE_ACCOUNT` | Backend Only | Single-line Firebase Admin SDK service account JSON |
 
 ---

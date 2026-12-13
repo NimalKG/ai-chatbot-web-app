@@ -2,7 +2,7 @@ import Groq from 'groq-sdk';
 import { verifyFirebaseIdToken } from './_lib/firebaseAdmin.js';
 import { extractBearerToken, validateChatPayload } from './_lib/validation.js';
 
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 
 const SYSTEM_PROMPT = [
   'You are AI Chat, a helpful, accurate, and thoughtful AI assistant.',
