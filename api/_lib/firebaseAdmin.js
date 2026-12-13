@@ -28,10 +28,8 @@ function tryParseJson(candidate) {
 export function parseServiceAccountString(raw) {
   let text = raw.trim();
 
-  // Handle accidental copy of "FIREBASE_SERVICE_ACCOUNT=..."
-  if (text.startsWith('FIREBASE_SERVICE_ACCOUNT=')) {
-    text = text.slice('FIREBASE_SERVICE_ACCOUNT='.length).trim();
-  }
+  // Handle accidental copy of "FIREBASE_SERVICE_ACCOUNT=..." (with optional spaces)
+  text = text.replace(/^FIREBASE_SERVICE_ACCOUNT\s*=\s*/, '');
 
   // Strip matching outer quotes if pasted from .env / shell
   if (
@@ -39,6 +37,11 @@ export function parseServiceAccountString(raw) {
     (text.startsWith('"') && text.endsWith('"'))
   ) {
     text = text.slice(1, -1).trim();
+  }
+
+  // Handle escaped quotes if JSON was copied from an escaped string literal
+  if (text.startsWith('{\\"')) {
+    text = text.replace(/\\"/g, '"');
   }
 
   let parsed = tryParseJson(text);
